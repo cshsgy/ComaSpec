@@ -100,5 +100,16 @@
    5.576171875
   ]
  },
- "git_commit": "32bae9b9f99726613282129940dd770562f07ca7"
+ "git_commit": "32bae9b9f99726613282129940dd770562f07ca7",
+ "recorded_checkout_commit": "32bae9b9f99726613282129940dd770562f07ca7",
+ "model_base_commit": "31b87144d5fb8c7aa68ab86db25cb24cbce19ca6",
+ "model_base_path": "examples/papers/Lee2015_67P/01_single_spectrum_retrieval.ipynb (sections 1-3, XinyueWang05:lane1-forward-retrieval, PR #19)",
+ "patched_notebook_commit": "4dddb7f06c066d5a593d382bfc89d4ca48b5ae58",
+ "patched_notebook_path": "examples/papers/Lee2015_67P/01_single_spectrum_retrieval.ipynb",
+ "patched_notebook_role": "archived source of the executed sections 1-3 (model_base_commit plus the two section-3 patches); not the execution HEAD",
+ "runner_path": "examples/papers/Lee2015_67P/run_retrievals.py",
+ "runner_commit": "4dddb7f06c066d5a593d382bfc89d4ca48b5ae58",
+ "harness_path": "examples/papers/Lee2015_67P/single_spectrum.py",
+ "harness_commit": "4dddb7f06c066d5a593d382bfc89d4ca48b5ae58",
+ "provenance_note": "Reconstructed after the run. The retrieval executed the notebook's sections 1-3 as archived at patched_notebook_commit: model_base_commit (lane 1) with two section-3 patches, (i) the forward-difference steps cell set to lane 3's delta = (1e-3, 1e-3, 1e-3, 0.3 m/s, 1e-3) with STEPS_PROVISIONAL = False and (ii) the issue #20 kink note in the section-3 text. git_commit / recorded_checkout_commit is the HEAD of the checkout at run time, whose example tree was uncommitted (the dirty flag then watched only the ComaSpec package; fixed in 95cefd29400d45f9a9217ed4d4815b37e270446e). Supporting check: lane 3 reproduced the cached fitted spectra from model_base_commit with velocity_offset = +7.70 m/s to 1.6e-13 K (2026-12-21, 04:21Z). Numerical contents, counters and timings are unchanged by this metadata."
 }
