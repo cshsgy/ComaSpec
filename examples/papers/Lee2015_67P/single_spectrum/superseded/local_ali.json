@@ -111,6 +111,20 @@
  "runner_commit": "4dddb7f06c066d5a593d382bfc89d4ca48b5ae58",
  "harness_path": "examples/papers/Lee2015_67P/single_spectrum.py",
  "harness_commit": "4dddb7f06c066d5a593d382bfc89d4ca48b5ae58",
- "provenance_note": "Reconstructed after the run. The retrieval executed the notebook's sections 1-3 as archived at patched_notebook_commit: model_base_commit (lane 1) with two section-3 patches, (i) the forward-difference steps cell set to lane 3's delta = (1e-3, 1e-3, 1e-3, 0.3 m/s, 1e-3) with STEPS_PROVISIONAL = False and (ii) the issue #20 kink note in the section-3 text. git_commit / recorded_checkout_commit is the HEAD of the checkout at run time, whose example tree was uncommitted (the dirty flag then watched only the ComaSpec package; fixed in 95cefd29400d45f9a9217ed4d4815b37e270446e). Supporting check: lane 3 reproduced the cached fitted spectra from model_base_commit with velocity_offset = +7.70 m/s to 1.6e-13 K (2026-12-21, 04:21Z). Numerical contents, counters and timings are unchanged by this metadata.",
- "superseded_note": "Superseded 2026-12-21: measured while a second retrieval process (the provisional-step run that survived a kill at 03:49Z) shared the four pinned cores until 06:14Z; states, costs and counters remain valid, the wall times and the per-step timings do not. Replaced by the runs of 06:16Z on idle cores."
+ "provenance_note": "SUPERSEDED cache, measured under contention on 2026-12-21 (03:52-06:14Z): a twin run_retrievals.py process of the earlier provisional-step configuration survived on the same pinned cores for the whole measurement. git_commit / recorded_checkout_commit are kept exactly as recorded at run time (git_commit 32bae9b9 for the Local EP pair flagged only the ComaSpec package, not the whole tree; the executed sections 1-3 are the ones archived at patched_notebook_commit = model_base_commit plus the two section-3 patches). The retrieved states, costs J, counters (LM steps, non-LTE solves, iterations) and sigma_hat are valid: lane 3 reproduced the Local EP spectra to 1.6e-13 K (job-62ded331-aa9c-4a0a-b863-a44ebda9e419, 04:15Z) and the archived spherical plain state at c7679328 to 1.3e-13 K (job-798214e6-e2a0-464c-8ea2-d8dadbec2694). The wall times, t_rt/t_se/t_formal and any speed-up derived from them are NOT valid and are replaced by the clean rerun in single_spectrum/ (git_commit c13edabe, one process on cores 9-12).",
+ "superseded_note": "Superseded 2026-12-21: measured while a second retrieval process (the provisional-step run that survived a kill at 03:49Z) shared the four pinned cores until 06:14Z; states, costs and counters remain valid, the wall times and the per-step timings do not. Replaced by the runs of 06:16Z on idle cores.",
+ "finished_utc": "2026-12-21T03:57:57+00:00",
+ "finished_utc_note": "started_utc + wall_time (wall_time is the measured loop time; the one extra forward for the plotted fit comes after it)",
+ "pinned_cores": [
+  24,
+  25,
+  26,
+  27
+ ],
+ "blas_threads": 4,
+ "isolation_check": {
+  "at_launch": null,
+  "at_finish": null,
+  "criterion": "not met: a second run_retrievals.py process (the provisional-step run, which a kill of the nohup wrapper had left alive) shared the pinned cores for the whole measurement"
+ }
 }

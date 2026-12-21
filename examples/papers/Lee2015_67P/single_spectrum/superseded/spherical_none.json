@@ -101,5 +101,30 @@
   ]
  },
  "git_commit": "c7679328efd1b95589e9c820433a4bef9b6e5480",
- "superseded_note": "Superseded 2026-12-21: measured while a second retrieval process (the provisional-step run that survived a kill at 03:49Z) shared the four pinned cores until 06:14Z; states, costs and counters remain valid, the wall times and the per-step timings do not. Replaced by the runs of 06:16Z on idle cores."
+ "superseded_note": "Superseded 2026-12-21: measured while a second retrieval process (the provisional-step run that survived a kill at 03:49Z) shared the four pinned cores until 06:14Z; states, costs and counters remain valid, the wall times and the per-step timings do not. Replaced by the runs of 06:16Z on idle cores.",
+ "recorded_checkout_commit": "c7679328efd1b95589e9c820433a4bef9b6e5480",
+ "model_base_commit": "31b87144d5fb8c7aa68ab86db25cb24cbce19ca6",
+ "model_base_path": "examples/papers/Lee2015_67P/01_single_spectrum_retrieval.ipynb (sections 1-3, XinyueWang05:lane1-forward-retrieval, PR #19)",
+ "patched_notebook_commit": "4dddb7f06c066d5a593d382bfc89d4ca48b5ae58",
+ "patched_notebook_path": "examples/papers/Lee2015_67P/01_single_spectrum_retrieval.ipynb",
+ "patched_notebook_role": "archived source of the executed sections 1-3 (model_base_commit plus the two section-3 patches); not the execution HEAD",
+ "runner_path": "examples/papers/Lee2015_67P/run_retrievals.py",
+ "runner_commit": "4dddb7f06c066d5a593d382bfc89d4ca48b5ae58",
+ "harness_path": "examples/papers/Lee2015_67P/single_spectrum.py",
+ "harness_commit": "4dddb7f06c066d5a593d382bfc89d4ca48b5ae58",
+ "finished_utc": "2026-12-21T06:07:17+00:00",
+ "finished_utc_note": "started_utc + wall_time (wall_time is the measured loop time; the one extra forward for the plotted fit comes after it)",
+ "pinned_cores": [
+  24,
+  25,
+  26,
+  27
+ ],
+ "blas_threads": 4,
+ "isolation_check": {
+  "at_launch": null,
+  "at_finish": null,
+  "criterion": "not met: a second run_retrievals.py process (the provisional-step run, which a kill of the nohup wrapper had left alive) shared the pinned cores for the whole measurement"
+ },
+ "provenance_note": "SUPERSEDED cache, measured under contention on 2026-12-21 (03:52-06:14Z): a twin run_retrievals.py process of the earlier provisional-step configuration survived on the same pinned cores for the whole measurement. git_commit / recorded_checkout_commit are kept exactly as recorded at run time (git_commit 32bae9b9 for the Local EP pair flagged only the ComaSpec package, not the whole tree; the executed sections 1-3 are the ones archived at patched_notebook_commit = model_base_commit plus the two section-3 patches). The retrieved states, costs J, counters (LM steps, non-LTE solves, iterations) and sigma_hat are valid: lane 3 reproduced the Local EP spectra to 1.6e-13 K (job-62ded331-aa9c-4a0a-b863-a44ebda9e419, 04:15Z) and the archived spherical plain state at c7679328 to 1.3e-13 K (job-798214e6-e2a0-464c-8ea2-d8dadbec2694). The wall times, t_rt/t_se/t_formal and any speed-up derived from them are NOT valid and are replaced by the clean rerun in single_spectrum/ (git_commit c13edabe, one process on cores 9-12)."
 }
