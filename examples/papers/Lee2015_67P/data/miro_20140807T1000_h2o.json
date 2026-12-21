@@ -1,0 +1,70 @@
+{
+  "source": "PDS data set RO-C-MIRO-4-PRL-67P-V2.0, MIRO_4_CTSFOLDED/SUBMM1S/MM1S_2014217",
+  "target": "67P/Churyumov-Gerasimenko",
+  "line": "o-H2O 1_10-1_01, 556.936 GHz, CTS band 0",
+  "window_utc": [
+    "2014-08-07T10:00:00Z",
+    "2014-08-07T10:10:00Z"
+  ],
+  "records": 15,
+  "record_start_utc": [
+    "2014-08-07T10:00:31Z",
+    "2014-08-07T10:01:03Z",
+    "2014-08-07T10:01:35Z",
+    "2014-08-07T10:02:07Z",
+    "2014-08-07T10:02:39Z",
+    "2014-08-07T10:03:11Z",
+    "2014-08-07T10:03:43Z",
+    "2014-08-07T10:04:15Z",
+    "2014-08-07T10:04:47Z",
+    "2014-08-07T10:05:19Z",
+    "2014-08-07T10:05:51Z",
+    "2014-08-07T10:06:23Z",
+    "2014-08-07T10:08:48Z",
+    "2014-08-07T10:09:20Z",
+    "2014-08-07T10:09:52Z"
+  ],
+  "beam_on_nucleus_fraction": 1.0,
+  "errata_fraction": {
+    "submm": 0.0,
+    "mm": 0.0
+  },
+  "continuum_submm_K": [
+    163.00018351018892,
+    0.5585880449619123
+  ],
+  "continuum_mm_K": [
+    171.49516971228542,
+    0.35536077220182266
+  ],
+  "continuum_samples": {
+    "submm": 487,
+    "mm": 487
+  },
+  "geometry_mean": {
+    "DIST": 85.443,
+    "RH": 3.5927279999999997,
+    "VLOS": -0.0001472674,
+    "VRAD": -0.00014293513333333337,
+    "SCENE_R": 1.693836,
+    "SCENE_LAT": 55.373866666666665,
+    "SCENE_LON": 112.19253554511333,
+    "EMI_ANG": 36.30652666666666,
+    "SCENE_SOL_INC_ANGLE": 10.525705333333331,
+    "PHASE_ANG": -40.659479999999995,
+    "LOCAL_SOLHA": -8.332246666327373,
+    "BS_Z_ANG": 0.2905444
+  },
+  "units": {
+    "velocity": "km/s, positive = receding",
+    "ta": "K, antenna temperature, continuum removed",
+    "DIST": "km",
+    "RH": "AU",
+    "VLOS": "km/s",
+    "VRAD": "km/s",
+    "SCENE_R": "km",
+    "angles": "deg",
+    "LOCAL_SOLHA": "h"
+  },
+  "created_by": "prepare_data.py"
+}
