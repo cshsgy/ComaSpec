@@ -1,6 +1,6 @@
 """Run one or more of the four retrievals of 01_single_spectrum_retrieval.ipynb into the cache.
 
-    python run_retrievals.py [--cores 8,9,10,11] [--max-steps 60] [--tag T] local:ali local:none ...
+    python run_retrievals.py [--cores 8,9,10,11] [--max-steps 60] [--tag T] [--cache DIR] local:ali local:none ...
 
 It executes the code cells of sections 1-3 of the notebook (the data, `forward`, `retrieve`,
 the prior and the steps), then calls `single_spectrum.run_configuration` for each requested
@@ -24,6 +24,9 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--max-steps", type=int, default=60)
     parser.add_argument("--tag", default=None)
+    parser.add_argument("--cache", default=None,
+                        help="directory for the cache files (default: single_spectrum/ next to the notebook); "
+                             "a directory outside the repository keeps the checkout clean while the runs write")
     args = parser.parse_args()
 
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -60,6 +63,7 @@ def main():
                              sigma=namespace["sigma"], x_prior=namespace["x_prior"],
                              sigma_prior=namespace["sigma_prior"], steps=namespace["steps"],
                              settings=settings, tag=args.tag,
+                             cache=args.cache or ss.CACHE,
                              retrieve_kwargs=dict(max_steps=args.max_steps, verbose=True))
 
 
