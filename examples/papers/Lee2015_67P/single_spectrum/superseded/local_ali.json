@@ -1,32 +1,32 @@
 {
  "rt_solver": "local",
- "acceleration": "none",
+ "acceleration": "ali",
  "tag": null,
  "converged": true,
  "lm_steps": 8,
  "x_hat": [
-  59.10432455120971,
-  0.12428553027140674,
-  -0.7566439835761071,
-  662.059237853041,
-  8.986363202035463
+  59.104324551825826,
+  0.12428553080525281,
+  -0.7566439846575822,
+  662.0592378891932,
+  8.986363201509457
  ],
  "x_sigma": [
-  0.0729766298224495,
-  0.0250813109668958,
-  0.023499509571636542,
-  4.304212153915634,
-  0.06230109730607955
+  0.07297663059271502,
+  0.02508131086088738,
+  0.023499509307016032,
+  4.304212156166983,
+  0.062301097718990416
  ],
- "cost_final": 112.47822522695267,
- "wall_time": 301.9172778762877,
+ "cost_final": 112.47822529473618,
+ "wall_time": 136.46169163519517,
  "counters": {
   "nonlte_solves": 59,
-  "iterations": 1915,
-  "t_rt": 276.51494503347203,
-  "t_se": 2.114601152483374,
-  "t_formal": 23.160648910328746,
-  "t_forward": 301.91404481837526,
+  "iterations": 779,
+  "t_rt": 111.83509800257161,
+  "t_se": 1.6991770984604955,
+  "t_formal": 22.802402494009584,
+  "t_forward": 136.4586007874459,
   "forward_calls": 59
  },
  "settings": {
@@ -69,8 +69,8 @@
   "max_steps": 60,
   "verbose": true
  },
- "started_utc": "2026-12-21T03:50:33+00:00",
- "load_average_before": 4.40380859375,
+ "started_utc": "2026-12-21T03:55:41+00:00",
+ "load_average_before": 6.328125,
  "machine": {
   "cpu": "AMD EPYC 7R13 Processor",
   "physical_cores": 16,
@@ -95,9 +95,9 @@
    27
   ],
   "load_average": [
-   6.328125,
-   6.39990234375,
-   5.6767578125
+   5.240234375,
+   5.87255859375,
+   5.576171875
   ]
  },
  "git_commit": "32bae9b9f99726613282129940dd770562f07ca7",
@@ -111,5 +111,6 @@
  "runner_commit": "4dddb7f06c066d5a593d382bfc89d4ca48b5ae58",
  "harness_path": "examples/papers/Lee2015_67P/single_spectrum.py",
  "harness_commit": "4dddb7f06c066d5a593d382bfc89d4ca48b5ae58",
- "provenance_note": "Reconstructed after the run. The retrieval executed the notebook's sections 1-3 as archived at patched_notebook_commit: model_base_commit (lane 1) with two section-3 patches, (i) the forward-difference steps cell set to lane 3's delta = (1e-3, 1e-3, 1e-3, 0.3 m/s, 1e-3) with STEPS_PROVISIONAL = False and (ii) the issue #20 kink note in the section-3 text. git_commit / recorded_checkout_commit is the HEAD of the checkout at run time, whose example tree was uncommitted (the dirty flag then watched only the ComaSpec package; fixed in 95cefd29400d45f9a9217ed4d4815b37e270446e). Supporting check: lane 3 reproduced the cached fitted spectra from model_base_commit with velocity_offset = +7.70 m/s to 1.6e-13 K (2026-12-21, 04:21Z). Numerical contents, counters and timings are unchanged by this metadata."
+ "provenance_note": "Reconstructed after the run. The retrieval executed the notebook's sections 1-3 as archived at patched_notebook_commit: model_base_commit (lane 1) with two section-3 patches, (i) the forward-difference steps cell set to lane 3's delta = (1e-3, 1e-3, 1e-3, 0.3 m/s, 1e-3) with STEPS_PROVISIONAL = False and (ii) the issue #20 kink note in the section-3 text. git_commit / recorded_checkout_commit is the HEAD of the checkout at run time, whose example tree was uncommitted (the dirty flag then watched only the ComaSpec package; fixed in 95cefd29400d45f9a9217ed4d4815b37e270446e). Supporting check: lane 3 reproduced the cached fitted spectra from model_base_commit with velocity_offset = +7.70 m/s to 1.6e-13 K (2026-12-21, 04:21Z). Numerical contents, counters and timings are unchanged by this metadata.",
+ "superseded_note": "Superseded 2026-12-21: measured while a second retrieval process (the provisional-step run that survived a kill at 03:49Z) shared the four pinned cores until 06:14Z; states, costs and counters remain valid, the wall times and the per-step timings do not. Replaced by the runs of 06:16Z on idle cores."
 }

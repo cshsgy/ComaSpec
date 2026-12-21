@@ -1,0 +1,105 @@
+{
+ "rt_solver": "spherical",
+ "acceleration": "none",
+ "tag": null,
+ "converged": true,
+ "lm_steps": 8,
+ "x_hat": [
+  59.0273954133205,
+  0.10376926464817403,
+  -0.7041629920341244,
+  661.7880013995725,
+  9.066893960579701
+ ],
+ "x_sigma": [
+  0.07778856184536062,
+  0.027459140503357342,
+  0.02633215542858887,
+  4.514480460112877,
+  0.06435433004064721
+ ],
+ "cost_final": 108.3267439990773,
+ "wall_time": 7757.688228508923,
+ "counters": {
+  "nonlte_solves": 57,
+  "iterations": 1529,
+  "t_rt": 7732.363604975864,
+  "t_se": 2.0613198755308986,
+  "t_formal": 23.172683340031654,
+  "t_forward": 7757.685238634236,
+  "forward_calls": 57
+ },
+ "settings": {
+  "sigma": 2.2991971050955766,
+  "window_km_s": 2.0,
+  "bin_hz": 100000.0,
+  "nucleus_K": 163.00018351018892,
+  "prior": [
+   57.564627324851145,
+   0.0,
+   -2.3025850929940455,
+   600.0,
+   8.517193191416238
+  ],
+  "sigma_prior": [
+   1.0,
+   1.0,
+   1.0,
+   600.0,
+   1.0
+  ],
+  "steps": [
+   0.001,
+   0.001,
+   0.001,
+   0.3,
+   0.001
+  ],
+  "steps_provisional": false,
+  "tolerance": 1e-08,
+  "threads": 4,
+  "cores": [
+   24,
+   25,
+   26,
+   27
+  ]
+ },
+ "retrieve_kwargs": {
+  "max_steps": 60,
+  "verbose": true
+ },
+ "started_utc": "2026-12-21T03:58:00+00:00",
+ "load_average_before": 5.240234375,
+ "machine": {
+  "cpu": "AMD EPYC 7R13 Processor",
+  "physical_cores": 16,
+  "logical_cpus": 32,
+  "memory_gib": 248.4,
+  "os": "Linux-6.8.0-1066-aws-x86_64-with-glibc2.35",
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "blas": "scipy-openblas 0.3.31.188.0",
+  "threads": {
+   "OMP_NUM_THREADS": "4",
+   "OPENBLAS_NUM_THREADS": "4",
+   "MKL_NUM_THREADS": "4",
+   "NUMEXPR_NUM_THREADS": null,
+   "VECLIB_MAXIMUM_THREADS": null
+  },
+  "cpu_affinity": [
+   24,
+   25,
+   26,
+   27
+  ],
+  "load_average": [
+   8.33740234375,
+   8.9287109375,
+   7.87255859375
+  ]
+ },
+ "git_commit": "c7679328efd1b95589e9c820433a4bef9b6e5480",
+ "superseded_note": "Superseded 2026-12-21: measured while a second retrieval process (the provisional-step run that survived a kill at 03:49Z) shared the four pinned cores until 06:14Z; states, costs and counters remain valid, the wall times and the per-step timings do not. Replaced by the runs of 06:16Z on idle cores."
+}
