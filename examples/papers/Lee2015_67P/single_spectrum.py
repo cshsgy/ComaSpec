@@ -175,16 +175,26 @@ def counting(forward, rt_solver, acceleration, ledger):
     """Wrap `forward` so every call adds its counters to `ledger` (a dict).
 
     The wrapped function has the signature the LM loop wants, ``f(x) -> spectrum``, and the
-    wall time of each call is added to ``ledger["t_forward"]``.
+    wall time of each call is added to ``ledger["t_forward"]``.  A call at the same x as the
+    previous one returns that spectrum without a solve, so the forward-difference Jacobian at
+    an accepted state costs five solves, not six: the loop evaluated F(x) when it accepted x.
     """
 
+    import numpy as np
+
+    last = {}                                        # the most recent (x, spectrum)
+
     def f(x):
+        x = np.array(x, dtype=float)
+        if "x" in last and np.array_equal(last["x"], x):
+            return last["spectrum"].copy()           # the loop already has F(x): no new solve
         t0 = time.perf_counter()
         spectrum, counters = forward(x, rt_solver, acceleration)
         add_counters(ledger, counters)
         ledger["t_forward"] = ledger.get("t_forward", 0.0) + time.perf_counter() - t0
         ledger["forward_calls"] = ledger.get("forward_calls", 0) + 1
-        return spectrum
+        last["x"], last["spectrum"] = x, np.asarray(spectrum, dtype=float)
+        return last["spectrum"].copy()
 
     return f
 
@@ -218,14 +228,17 @@ def cache_name(rt_solver, acceleration):
 
 def run_configuration(rt_solver, acceleration, *, forward, retrieve, y, sigma, x_prior,
                       sigma_prior, steps, cache=CACHE, settings=None, tag=None,
-                      verbose=True):
+                      retrieve_kwargs=None, verbose=True):
     """Run one retrieval and write it to the cache; return what `load_configuration` returns.
 
     `retrieve(f, jacobian, y, sigma, x_prior, sigma_prior) -> dict` is the LM/OE loop of
     section 3.  It must return ``x_hat``, ``covariance`` (posterior), ``cost`` (the cost
     function after every LM step, starting with the prior state) and ``converged``; the
     harness adds the wall time after every step through the callback the loop receives as
-    ``on_step`` when it accepts one.
+    ``on_step`` when it accepts one.  `retrieve_kwargs` (for instance ``max_steps``) are passed
+    on to the loop and recorded in the summary.  The summary counters and ``wall_time`` cover
+    the whole loop, including the Jacobian the loop takes at ``x_hat`` for the posterior
+    covariance; ``counters_per_step`` and ``wall`` in the npz end at the last accepted step.
     """
 
     import numpy as np
@@ -247,10 +260,11 @@ def run_configuration(rt_solver, acceleration, *, forward, retrieve, y, sigma, x
 
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     load = os.getloadavg()[0] if hasattr(os, "getloadavg") else None
-    result = retrieve(f, jacobian, y, sigma, x_prior, sigma_prior, on_step=on_step)
+    result = retrieve(f, jacobian, y, sigma, x_prior, sigma_prior, on_step=on_step,
+                      **(retrieve_kwargs or {}))
     t_total = time.perf_counter() - t_start
-    model = f(result["x_hat"])                        # the fit, one more forward (not counted below)
-    ledger_final = cost_ledger[-1]
+    ledger_final = dict(ledger)                      # the whole loop, incl. the Jacobian at x_hat
+    model = f(result["x_hat"])                        # the fit, one more forward (not counted anywhere)
 
     x_hat = np.asarray(result["x_hat"], dtype=float)
     cov = np.asarray(result["covariance"], dtype=float)
@@ -263,7 +277,8 @@ def run_configuration(rt_solver, acceleration, *, forward, retrieve, y, sigma, x
         cost_final=float(cost[-1]), wall_time=float(t_total),
         counters={k: (int(v) if isinstance(v, (int, np.integer)) else float(v))
                   for k, v in ledger_final.items()},
-        settings=settings or {}, started_utc=started, load_average_before=load,
+        settings=settings or {}, retrieve_kwargs=retrieve_kwargs or {},
+        started_utc=started, load_average_before=load,
         machine=machine_info(), git_commit=git_commit(),
     )
     np.savez(cache / f"{name}.npz", x_hat=x_hat, covariance=cov, cost=cost,
