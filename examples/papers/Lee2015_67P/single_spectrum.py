@@ -399,45 +399,46 @@ def plot_fits(runs, velocity, y, sigma, *, window=2.0):
 
 
 def plot_speedup(runs, *, caption=None, notes=None):
-    """The final figure: (a) wall time per retrieval, non-LTE vs formal solution, with the
-    speed-up of ALI over plain iteration per solver; (b) cost function vs cumulative wall
-    time of the LM steps. `notes` maps a solver to a short remark printed under its
-    speed-up label (for example a timing caveat)."""
+    """The final figure: (a) wall time per retrieval, non-LTE (RT + SE) vs formal solution,
+    one panel per solver with its own scale (the Local EP bars are two orders of magnitude
+    below the spherical ones), with the speed-up of ALI over plain iteration; (b) cost
+    function vs cumulative wall time of the LM steps. `notes` maps a solver to a short remark
+    printed under its speed-up label (for example a timing caveat)."""
 
     import matplotlib.pyplot as plt
     import numpy as np
 
-    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(11, 4.6), constrained_layout=True,
-                                     gridspec_kw=dict(width_ratios=[1, 1.25]))
-    # (a) stacked bars
-    order = [(rt, acc) for rt in RT_SOLVERS for acc in ACCELERATIONS]
-    xs = np.arange(len(order))
-    nonlte = np.array([runs[k]["summary"]["counters"]["t_rt"]
-                       + runs[k]["summary"]["counters"]["t_se"] for k in order])
-    formal = np.array([runs[k]["summary"]["counters"]["t_formal"] for k in order])
-    other = np.array([runs[k]["summary"]["wall_time"] for k in order]) - nonlte - formal
-    other = np.clip(other, 0, None)
-    ax_a.bar(xs, nonlte, color=[COLOR[k[0]] for k in order], label="non-LTE (RT + SE)")
-    ax_a.bar(xs, formal, bottom=nonlte, color=[COLOR[k[0]] for k in order], alpha=0.45,
-             label="formal solution")
-    ax_a.bar(xs, other, bottom=nonlte + formal, color="0.75", label="other (LM algebra)")
-    for i, k in enumerate(order):
-        ax_a.text(i, (nonlte + formal + other)[i], f"{(nonlte + formal + other)[i]:.0f} s",
-                  ha="center", va="bottom", fontsize=8)
-    total = nonlte + formal + other
-    for j, rt in enumerate(RT_SOLVERS):
+    fig, (ax_l, ax_s, ax_b) = plt.subplots(
+        1, 3, figsize=(12.5, 4.6), constrained_layout=True,
+        gridspec_kw=dict(width_ratios=[0.72, 0.72, 1.3]))
+    # (a) stacked bars, one panel per solver
+    for ax_a, rt, tag in ((ax_l, "local", "(a)"), (ax_s, "spherical", "(a')")):
+        order = [(rt, acc) for acc in ACCELERATIONS]
+        xs = np.arange(len(order))
+        nonlte = np.array([runs[k]["summary"]["counters"]["t_rt"]
+                           + runs[k]["summary"]["counters"]["t_se"] for k in order])
+        formal = np.array([runs[k]["summary"]["counters"]["t_formal"] for k in order])
+        other = np.array([runs[k]["summary"]["wall_time"] for k in order]) - nonlte - formal
+        other = np.clip(other, 0, None)
+        ax_a.bar(xs, nonlte, color=COLOR[rt], label="non-LTE (RT + SE)")
+        ax_a.bar(xs, formal, bottom=nonlte, color=COLOR[rt], alpha=0.45, label="formal solution")
+        ax_a.bar(xs, other, bottom=nonlte + formal, color="0.75", label="other (LM algebra)")
+        total = nonlte + formal + other
+        for i, k in enumerate(order):
+            ax_a.text(i, total[i], f"{total[i]:.0f} s", ha="center", va="bottom", fontsize=8)
         t_plain = runs[rt, "none"]["summary"]["wall_time"]
         t_ali = runs[rt, "ali"]["summary"]["wall_time"]
-        ax_a.annotate(f"ALI speed-up {t_plain / t_ali:.1f}x", xy=(2 * j + 0.5, total.max() * 1.22),
+        ax_a.annotate(f"ALI speed-up {t_plain / t_ali:.1f}x", xy=(0.5, total.max() * 1.22),
                       ha="center", va="bottom", fontsize=9, color=COLOR[rt])
         if notes and notes.get(rt):
-            ax_a.annotate(notes[rt], xy=(2 * j + 0.5, total.max() * 1.20), ha="center", va="top",
+            ax_a.annotate(notes[rt], xy=(0.5, total.max() * 1.20), ha="center", va="top",
                           fontsize=6.5, color="0.35")
-    ax_a.set_xticks(xs, [f"{LABEL[rt]}\n{LABEL[acc]}" for rt, acc in order], fontsize=9)
-    ax_a.set_ylabel("wall time per retrieval [s]")
-    ax_a.set_ylim(0, float(total.max()) * 1.38)
-    ax_a.legend(fontsize=8, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3)
-    ax_a.set_title("(a) cost of one retrieval", loc="left", fontsize=10)
+        ax_a.set_xticks(xs, [LABEL[acc] for _, acc in order], fontsize=9)
+        ax_a.set_xlim(-0.7, 1.7)
+        ax_a.set_ylim(0, float(total.max()) * (1.5 if notes and notes.get(rt) else 1.38))
+        ax_a.set_title(f"{tag} cost of one retrieval, {LABEL[rt]}", loc="left", fontsize=10)
+    ax_l.set_ylabel("wall time per retrieval [s]")
+    ax_l.legend(fontsize=8, frameon=False, loc="upper center", bbox_to_anchor=(1.05, -0.12), ncol=3)
     # (b) cost function vs cumulative wall time
     for (rt, acc), run in runs.items():
         ax_b.plot(run["wall"], run["cost"], marker="o", ms=3, color=COLOR[rt],
@@ -446,7 +447,7 @@ def plot_speedup(runs, *, caption=None, notes=None):
     ax_b.set(xlabel="cumulative wall time [s]", ylabel=r"cost function $J(x)$")
     ax_b.legend(fontsize=8, frameon=False)
     ax_b.set_title("(b) convergence of the LM iteration", loc="left", fontsize=10)
-    for ax in (ax_a, ax_b):
+    for ax in (ax_l, ax_s, ax_b):
         ax.spines[["top", "right"]].set_visible(False)
     if caption:
         fig.text(0.01, -0.02, caption, fontsize=7.5, color="0.35", ha="left", va="top")
