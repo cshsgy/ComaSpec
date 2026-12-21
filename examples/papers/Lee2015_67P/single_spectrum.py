@@ -398,10 +398,11 @@ def plot_fits(runs, velocity, y, sigma, *, window=2.0):
     return fig
 
 
-def plot_speedup(runs, *, caption=None):
+def plot_speedup(runs, *, caption=None, notes=None):
     """The final figure: (a) wall time per retrieval, non-LTE vs formal solution, with the
     speed-up of ALI over plain iteration per solver; (b) cost function vs cumulative wall
-    time of the LM steps."""
+    time of the LM steps. `notes` maps a solver to a short remark printed under its
+    speed-up label (for example a timing caveat)."""
 
     import matplotlib.pyplot as plt
     import numpy as np
@@ -429,6 +430,9 @@ def plot_speedup(runs, *, caption=None):
         t_ali = runs[rt, "ali"]["summary"]["wall_time"]
         ax_a.annotate(f"ALI speed-up {t_plain / t_ali:.1f}x", xy=(2 * j + 0.5, total.max() * 1.22),
                       ha="center", va="bottom", fontsize=9, color=COLOR[rt])
+        if notes and notes.get(rt):
+            ax_a.annotate(notes[rt], xy=(2 * j + 0.5, total.max() * 1.20), ha="center", va="top",
+                          fontsize=6.5, color="0.35")
     ax_a.set_xticks(xs, [f"{LABEL[rt]}\n{LABEL[acc]}" for rt, acc in order], fontsize=9)
     ax_a.set_ylabel("wall time per retrieval [s]")
     ax_a.set_ylim(0, float(total.max()) * 1.38)
