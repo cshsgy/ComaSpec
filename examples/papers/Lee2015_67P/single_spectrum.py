@@ -129,12 +129,15 @@ def machine_info():
 
 
 def git_commit():
+    """HEAD of the repository the cache was written from, with ``-dirty`` if anything in the
+    tree (library or example) was uncommitted at that time."""
+
     try:
         out = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
                              capture_output=True, text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--",
-                                "ComaSpec"], capture_output=True, text=True).stdout.strip()
-        return out + ("-dirty" if dirty else "")
+        dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain"],
+                               capture_output=True, text=True).stdout.strip()
+        return out + ("-dirty" if dirty else "")      # any uncommitted change, library or example
     except (OSError, subprocess.CalledProcessError):
         return None
 
